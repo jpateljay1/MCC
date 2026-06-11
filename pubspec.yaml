@@ -1,0 +1,42 @@
+name: cash_memo_app
+description: A new Flutter project for Cash/Credit Memo with offline storage and Drive backup.
+
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.2
+  sqflite: ^2.3.0
+  path: ^1.8.3
+  provider: ^6.1.1
+  pdf: ^3.10.7
+  printing: ^5.11.1
+  google_sign_in: ^6.2.1
+  googleapis: ^11.4.0
+  extension_google_sign_in_as_googleapis_auth: ^2.0.9
+  intl: ^0.18.1
+  sqflite_common_ffi_web: ^1.1.1
+  image_picker: ^1.0.7
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
+  flutter_launcher_icons: ^0.14.4
+  sqflite_common_ffi: ^2.3.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/icon.png"

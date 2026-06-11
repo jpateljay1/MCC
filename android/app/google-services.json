@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "901386419631",
+    "project_id": "cash-memo-3a751",
+    "storage_bucket": "cash-memo-3a751.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:901386419631:android:d65c276e49a4b29856035a",
+        "android_client_info": {
+          "package_name": "com.example.cash_memo_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "901386419631-22nesfgbvmhdkrfithihs273u8s2g9hl.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.cash_memo_app",
+            "certificate_hash": "0339711c01391c663b677137896e74e300404842"
+          }
+        },
+        {
+          "client_id": "901386419631-joq9uvpqn0tak4d15dknjlp2b9a9ahh7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAZ9IQHaKauOqOe_E3aQX5zqHvF-2LS77s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "901386419631-joq9uvpqn0tak4d15dknjlp2b9a9ahh7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
