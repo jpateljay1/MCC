@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:googleapis/drive/v3.dart' as drive;
 import 'package:extension_google_sign_in_as_googleapis_auth/extension_google_sign_in_as_googleapis_auth.dart';
@@ -6,6 +7,7 @@ import 'db_helper.dart';
 
 class DriveService {
   final GoogleSignIn _googleSignIn = GoogleSignIn(
+    clientId: '901386419631-joq9uvpqn0tak4d15dknjlp2b9a9ahh7.apps.googleusercontent.com',
     scopes: [
       drive.DriveApi.driveAppdataScope,
       drive.DriveApi.driveFileScope,
@@ -41,6 +43,7 @@ class DriveService {
   }
 
   Future<bool> backupDatabase() async {
+    if (kIsWeb) return false;
     File? tempFile;
     try {
       final driveApi = await getDriveApi();
@@ -101,6 +104,7 @@ class DriveService {
   }
 
   Future<bool> restoreDatabase() async {
+    if (kIsWeb) return false;
     try {
       final driveApi = await getDriveApi();
       if (driveApi == null) return false;

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/app_provider.dart';
 import '../models/models.dart';
+import '../main.dart';
 
 class CashJamaScreen extends StatefulWidget {
   @override
@@ -74,7 +75,14 @@ class _CashJamaScreenState extends State<CashJamaScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Submit Cash Payment')),
+      appBar: AppBar(
+        title: const Text('Submit Cash Payment'),
+        flexibleSpace: Container(
+          decoration: const BoxDecoration(
+            gradient: metalGradient,
+          ),
+        ),
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(

@@ -1,10 +1,12 @@
 import 'dart:convert';
 import 'dart:typed_data';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:image_picker/image_picker.dart';
 import '../providers/app_provider.dart';
 import '../services/drive_service.dart';
+import '../main.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({Key? key}) : super(key: key);
@@ -152,7 +154,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Profile & Settings')),
+      appBar: AppBar(
+        title: const Text('Profile & Settings'),
+        flexibleSpace: Container(
+          decoration: const BoxDecoration(
+            gradient: metalGradient,
+          ),
+        ),
+      ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : SingleChildScrollView(
@@ -169,9 +178,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          const Text(
+                          Text(
                             'Biller Information',
-                            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.blue),
+                            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Theme.of(context).primaryColor),
                           ),
                           const SizedBox(height: 16),
                           
@@ -278,81 +287,104 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          const Text(
+                          Text(
                             'Backup and Restore',
-                            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.blue),
+                            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Theme.of(context).primaryColor),
                           ),
                           const SizedBox(height: 16),
-                          Row(
-                            children: [
-                              Icon(
-                                _isSignedIn ? Icons.cloud_done : Icons.cloud_off,
-                                size: 36,
-                                color: _isSignedIn ? Colors.green : Colors.grey,
-                              ),
-                              const SizedBox(width: 16),
-                              Expanded(
-                                child: Text(
-                                  _isSignedIn 
-                                      ? 'Connected to Google Drive' 
-                                      : 'Google Drive Not Connected',
-                                  style: TextStyle(
-                                    fontSize: 15, 
-                                    fontWeight: FontWeight.w600,
-                                    color: _isSignedIn ? Colors.green[700] : Colors.grey[700],
+                          if (kIsWeb) ...[
+                            Row(
+                              children: [
+                                const Icon(
+                                  Icons.info_outline,
+                                  size: 36,
+                                  color: Colors.orange,
+                                ),
+                                const SizedBox(width: 16),
+                                Expanded(
+                                  child: Text(
+                                    'Google Sync (Backup/Restore) is only supported on the Android application. On Web, your data is securely saved locally in your browser cache.',
+                                    style: TextStyle(
+                                      fontSize: 14, 
+                                      fontWeight: FontWeight.w500,
+                                      color: Colors.grey[800],
+                                    ),
                                   ),
                                 ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 16),
-                          Consumer<AppProvider>(
-                            builder: (context, provider, child) {
-                              return SwitchListTile(
-                                contentPadding: EdgeInsets.zero,
-                                title: const Text('Auto Backup on Actions'),
-                                subtitle: const Text('Backup automatically on create, edit, or delete'),
-                                value: provider.autoBackupEnabled,
-                                activeThumbColor: Colors.blue,
-                                onChanged: (bool value) async {
-                                  if (value) {
-                                    if (!_isSignedIn) {
-                                      ScaffoldMessenger.of(context).showSnackBar(
-                                        const SnackBar(content: Text('Please connect Google Drive first.')),
-                                      );
-                                      await _signIn();
+                              ],
+                            ),
+                          ] else ...[
+                            Row(
+                              children: [
+                                Icon(
+                                  _isSignedIn ? Icons.cloud_done : Icons.cloud_off,
+                                  size: 36,
+                                  color: _isSignedIn ? Colors.green : Colors.grey,
+                                ),
+                                const SizedBox(width: 16),
+                                Expanded(
+                                  child: Text(
+                                    _isSignedIn 
+                                        ? 'Connected to Google Drive' 
+                                        : 'Google Drive Not Connected',
+                                    style: TextStyle(
+                                      fontSize: 15, 
+                                      fontWeight: FontWeight.w600,
+                                      color: _isSignedIn ? Colors.green[700] : Colors.grey[700],
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 16),
+                            Consumer<AppProvider>(
+                              builder: (context, provider, child) {
+                                return SwitchListTile(
+                                  contentPadding: EdgeInsets.zero,
+                                  title: const Text('Auto Backup on Actions'),
+                                  subtitle: const Text('Backup automatically on create, edit, or delete'),
+                                  value: provider.autoBackupEnabled,
+                                  activeThumbColor: Theme.of(context).primaryColor,
+                                  onChanged: (bool value) async {
+                                    if (value) {
                                       if (!_isSignedIn) {
-                                        return;
+                                        ScaffoldMessenger.of(context).showSnackBar(
+                                          const SnackBar(content: Text('Please connect Google Drive first.')),
+                                        );
+                                        await _signIn();
+                                        if (!_isSignedIn) {
+                                          return;
+                                        }
                                       }
+                                      await provider.updateAutoBackup(true);
+                                    } else {
+                                      await provider.updateAutoBackup(false);
                                     }
-                                    await provider.updateAutoBackup(true);
-                                  } else {
-                                    await provider.updateAutoBackup(false);
-                                  }
-                                },
-                              );
-                            },
-                          ),
-                          const SizedBox(height: 20),
-                          if (!_isSignedIn)
-                            ElevatedButton.icon(
-                              icon: const Icon(Icons.login),
-                              label: const Text('Connect Google Drive'),
-                              onPressed: _signIn,
-                            )
-                          else ...[
-                            ElevatedButton.icon(
-                              icon: const Icon(Icons.upload_file),
-                              label: const Text('Backup to Drive'),
-                              onPressed: _backup,
+                                  },
+                                );
+                              },
                             ),
-                            const SizedBox(height: 10),
-                            ElevatedButton.icon(
-                              icon: const Icon(Icons.download),
-                              label: const Text('Restore from Drive'),
-                              onPressed: _restore,
-                              style: ElevatedButton.styleFrom(backgroundColor: Colors.orange),
-                            ),
+                            const SizedBox(height: 20),
+                            if (!_isSignedIn)
+                              ElevatedButton.icon(
+                                icon: const Icon(Icons.login),
+                                label: const Text('Connect Google Drive'),
+                                onPressed: _signIn,
+                              )
+                            else ...[
+                              ElevatedButton.icon(
+                                icon: const Icon(Icons.upload_file),
+                                label: const Text('Backup to Drive'),
+                                onPressed: _backup,
+                                                        ),
+                              const SizedBox(height: 10),
+                              ElevatedButton.icon(
+                                icon: const Icon(Icons.download),
+                                label: const Text('Restore from Drive'),
+                                onPressed: _restore,
+                                style: ElevatedButton.styleFrom(backgroundColor: Colors.orange),
+                              ),
+                            ]
                           ]
                         ],
                       ),

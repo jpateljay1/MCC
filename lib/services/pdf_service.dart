@@ -9,6 +9,9 @@ import 'db_helper.dart';
 class PdfService {
   static Future<Uint8List> generateBillPdf(Bill bill, Party party, List<BillItem> items, [List<Bill>? allBills]) async {
     final pdf = pw.Document();
+    final pdfPrimary = PdfColor.fromHex('#2A4250');
+    final pdfPrimaryLight = PdfColor.fromHex('#ECEFF1');
+    final pdfPrimaryDark = PdfColor.fromHex('#1F323E');
 
     final dateStr = DateFormat('dd-MM-yyyy').format(bill.date);
 
@@ -68,7 +71,7 @@ class PdfService {
           return pw.Container(
             padding: const pw.EdgeInsets.all(10),
             decoration: pw.BoxDecoration(
-              border: pw.Border.all(color: PdfColors.blue, width: 1),
+              border: pw.Border.all(color: pdfPrimary, width: 1),
             ),
             child: pw.Column(
               crossAxisAlignment: pw.CrossAxisAlignment.start,
@@ -76,7 +79,7 @@ class PdfService {
                 _buildBillerHeader(),
                 // Header
                 pw.Container(
-                  color: PdfColors.blue100,
+                  color: pdfPrimaryLight,
                   padding: const pw.EdgeInsets.all(5),
                   child: pw.Row(
                     mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
@@ -84,19 +87,19 @@ class PdfService {
                       pw.Text(bill.type == 'Cash' 
                           ? (bill.paymentBy != null && bill.paymentBy!.isNotEmpty ? 'PAYMENT RECEIPT (${bill.paymentBy})' : 'PAYMENT RECEIPT')
                           : 'CASH/CREDIT MEMO', 
-                          style: pw.TextStyle(fontWeight: pw.FontWeight.bold, color: PdfColors.blue800, fontSize: 18)),
+                          style: pw.TextStyle(fontWeight: pw.FontWeight.bold, color: pdfPrimaryDark, fontSize: 18)),
                       pw.Row(children: [
                         pw.Text('Date: '),
                         pw.Container(
                           width: 80,
-                          decoration: const pw.BoxDecoration(border: pw.Border(bottom: pw.BorderSide(color: PdfColors.blue, width: 1))),
+                          decoration: pw.BoxDecoration(border: pw.Border(bottom: pw.BorderSide(color: pdfPrimary, width: 1))),
                           child: pw.Text(dateStr, textAlign: pw.TextAlign.center),
                         ),
                         pw.SizedBox(width: 10),
                         pw.Text('No: '),
                         pw.Container(
                           width: 40,
-                          decoration: const pw.BoxDecoration(border: pw.Border(bottom: pw.BorderSide(color: PdfColors.blue, width: 1))),
+                          decoration: pw.BoxDecoration(border: pw.Border(bottom: pw.BorderSide(color: pdfPrimary, width: 1))),
                           child: pw.Text('${bill.id ?? ''}', textAlign: pw.TextAlign.center),
                         ),
                       ])
@@ -134,9 +137,9 @@ class PdfService {
 
                 // Table
                 pw.TableHelper.fromTextArray(
-                  border: pw.TableBorder.all(color: PdfColors.blue, width: 1),
-                  headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold, color: PdfColors.blue800),
-                  headerDecoration: const pw.BoxDecoration(color: PdfColors.blue100),
+                  border: pw.TableBorder.all(color: pdfPrimary, width: 1),
+                  headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold, color: pdfPrimaryDark),
+                  headerDecoration: pw.BoxDecoration(color: pdfPrimaryLight),
                   cellAlignment: pw.Alignment.center,
                   columnWidths: {
                     0: const pw.FlexColumnWidth(4),
@@ -160,10 +163,10 @@ class PdfService {
 
                 // Total Row
                 pw.Container(
-                  decoration: const pw.BoxDecoration(border: pw.Border(
-                    left: pw.BorderSide(color: PdfColors.blue, width: 1),
-                    right: pw.BorderSide(color: PdfColors.blue, width: 1),
-                    bottom: pw.BorderSide(color: PdfColors.blue, width: 1),
+                  decoration: pw.BoxDecoration(border: pw.Border(
+                    left: pw.BorderSide(color: pdfPrimary, width: 1),
+                    right: pw.BorderSide(color: pdfPrimary, width: 1),
+                    bottom: pw.BorderSide(color: pdfPrimary, width: 1),
                   )),
                   child: pw.Row(
                     children: [
@@ -185,8 +188,8 @@ class PdfService {
                         flex: 2,
                         child: pw.Container(
                           padding: const pw.EdgeInsets.all(5),
-                          color: PdfColors.blue100,
-                          child: pw.Text('Total:', style: pw.TextStyle(fontWeight: pw.FontWeight.bold, color: PdfColors.blue800)),
+                          color: pdfPrimaryLight,
+                          child: pw.Text('Total:', style: pw.TextStyle(fontWeight: pw.FontWeight.bold, color: pdfPrimaryDark)),
                         )
                       ),
                       pw.Expanded(
@@ -230,9 +233,9 @@ class PdfService {
             return [
               pw.Header(level: 1, text: 'Account Statement - ${party.name}'),
               pw.TableHelper.fromTextArray(
-                border: pw.TableBorder.all(color: PdfColors.grey),
+                border: pw.TableBorder.all(color: pdfPrimary, width: 1),
                 headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold, color: PdfColors.white),
-                headerDecoration: const pw.BoxDecoration(color: PdfColors.blueGrey800),
+                headerDecoration: pw.BoxDecoration(color: pdfPrimary),
                 cellAlignment: pw.Alignment.centerLeft,
                 columnWidths: {
                   0: const pw.FlexColumnWidth(2),

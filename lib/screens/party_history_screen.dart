@@ -8,12 +8,20 @@ import 'package:printing/printing.dart';
 import '../services/pdf_service.dart';
 import 'create_bill_screen.dart';
 import 'pdf_preview_screen.dart';
+import '../main.dart';
 
 class PartyHistoryScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Party History')),
+      appBar: AppBar(
+        title: const Text('Party History'),
+        flexibleSpace: Container(
+          decoration: const BoxDecoration(
+            gradient: metalGradient,
+          ),
+        ),
+      ),
       body: Consumer<AppProvider>(
         builder: (context, provider, child) {
           if (provider.parties.isEmpty) {
@@ -170,6 +178,11 @@ class _PartyDetailScreenState extends State<PartyDetailScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text('$currentPartyName History'),
+        flexibleSpace: Container(
+          decoration: const BoxDecoration(
+            gradient: metalGradient,
+          ),
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.delete),
@@ -204,7 +217,7 @@ class _PartyDetailScreenState extends State<PartyDetailScreen> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             IconButton(
-                              icon: const Icon(Icons.share, color: Colors.blue),
+                              icon: Icon(Icons.share, color: Theme.of(context).primaryColor),
                               onPressed: () => _shareBill(bill),
                             ),
                             IconButton(

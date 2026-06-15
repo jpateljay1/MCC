@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:printing/printing.dart';
 import '../models/models.dart';
 import '../services/pdf_service.dart';
+import '../main.dart';
 
 class PdfPreviewScreen extends StatelessWidget {
   final Bill bill;
@@ -23,6 +24,11 @@ class PdfPreviewScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text(
           bill.type == 'Cash' ? 'Payment Receipt #${bill.id}' : 'Bill #${bill.id}',
+        ),
+        flexibleSpace: Container(
+          decoration: const BoxDecoration(
+            gradient: metalGradient,
+          ),
         ),
       ),
       body: PdfPreview(
